@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery Foto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+
+    li a.active {
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Modal (popup) */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 9999; 
+      padding-top: 50px; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: hidden; 
+      background-color: rgba(0,0,0,0.9); 
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    .modal-content, #caption {  
+      animation: zoom 0.3s;
+    }
+
+    @keyframes zoom {
+      from {transform:scale(0)} 
+      to {transform:scale(1)}
+    }
+
+    #caption {
+      margin: 10px auto;
+      text-align: center;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 10000;
+    }
+
+    .close:hover {
+      color: #ccc;
+    }
+
+    /* Tombol navigasi */
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 16px;
+      margin-top: -50px;
+      color: white;
+      font-weight: bold;
+      font-size: 30px;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+      transition: 0.3s;
+      z-index: 10000;
+    }
+
+    .next {
+      right: 20px;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .prev {
+      left: 20px;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #333;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gallery Foto</h1>
+    <p>Koleksi foto kegiatan terbaru</p>
+    <div class="header-container d-flex flex-column align-items-start">
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Beranda</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="gallery">
+    <img src="assets/img/portfolio/offroad 1 (1).JPG" alt="Foto Offroad">
+    <img src="assets/img/portfolio/paintball 1.JPG" alt="Foto Paintball">
+    <img src="assets/img/portfolio/rafting 3.JPG" alt="Foto Rafting">
+    <img src="assets/img/portfolio/team  3.JPG" alt="Foto Team">
+    <img src="assets/img/portfolio/rarting 2 (1).JPG" alt="Foto Rafting 2">
+    <img src="assets/img/portfolio/paintball.JPG" alt="Foto Paintball 2">
+    <img src="assets/img/portfolio/offroad 3 (1).JPG" alt="Foto Offroad 2">
+    <img src="assets/img/portfolio/team 2.JPG" alt="Foto Team 2">
+  </section>
+
+  <!-- Modal -->
+  <div id="myModal" class="modal">
+    <span class="close">&times;</span>
+    <a class="prev">&#10094;</a>
+    <a class="next">&#10095;</a>
+    <img class="modal-content" id="imgFull">
+    <div id="caption"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Gallery Website. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <script>
+    var modal = document.getElementById("myModal");
+    var modalImg = document.getElementById("imgFull");
+    var captionText = document.getElementById("caption");
+    var span = document.getElementsByClassName("close")[0];
+    var prevBtn = document.querySelector(".prev");
+    var nextBtn = document.querySelector(".next");
+
+    var images = document.querySelectorAll(".gallery img");
+    var currentIndex = 0;
+
+    function showImage(index) {
+      modal.style.display = "block";
+      modalImg.src = images[index].src;
+      captionText.innerHTML = images[index].alt;
+      currentIndex = index;
+    }
+
+    images.forEach(function(img, index) {
+      img.onclick = function() {
+        showImage(index);
+      }
+    });
+
+    span.onclick = function() {
+      modal.style.display = "none";
+    }
+
+    modal.onclick = function(e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    nextBtn.onclick = function(e) {
+      e.stopPropagation();
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    }
+
+    prevBtn.onclick = function(e) {
+      e.stopPropagation();
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    }
+
+    // Navigasi dengan keyboard (panah)
+    document.addEventListener("keydown", function(e) {
+      if (modal.style.display === "block") {
+        if (e.key === "ArrowRight") {
+          nextBtn.click();
+        } else if (e.key === "ArrowLeft") {
+          prevBtn.click();
+        } else if (e.key === "Escape") {
+          modal.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Judul Artikel Kamu</title>
+  <meta name="description" content="Ringkasan singkat artikel (140–160 karakter) untuk SEO." />
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #101828;
+      --muted: #667085;
+      --brand: #0ea5e9;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --maxw: 860px;
+    }
+
+    /* Reset ringan */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      background: #f7f7fb;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding: 24px;
+    }
+
+    header.site {
+      padding: 24px 0 8px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: .2px;
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    /* Kartu artikel */
+    article {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;              /* Jaga rasio gambar */
+      object-fit: cover;               /* Crop elegan */
+      background: #eef2f6;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .meta span::before {
+      content: "•";
+      margin: 0 8px;
+      color: #cbd5e1;
+    }
+    .meta span:first-child::before { content: ""; margin: 0; }
+
+    h1.title {
+      margin: 6px 0 12px;
+      line-height: 1.25;
+      font-size: clamp(1.5rem, 2.4vw + 1rem, 2.25rem);
+      letter-spacing: 0.1px;
+    }
+
+    .excerpt {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 1.05rem;
+    }
+
+    /* Layout dua kolom untuk gambar dalam artikel */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .body figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .body figure img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 420px;
+    }
+
+    .body figure figcaption {
+      padding: 10px 14px;
+      font-size: .9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .body .text p {
+      margin: 0 0 14px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .tags {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: .85rem;
+      color: #0f172a;
+      background: #e2f2fb;
+      border: 1px solid #cde8f7;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    footer.site {
+      color: var(--muted);
+      font-size: .9rem;
+      padding: 28px 0 12px;
+      text-align: center;
+    }
+
+    /* Responsif */
+    @media (min-width: 860px) {
+      .body {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Dark mode (ikut preferensi OS) */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --text: #e5e7eb;
+        --muted: #a3aab8;
+        --border: #1f2937;
+        --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      }
+      body { background: #090f1a; }
+      .tag { color: #e5f2fb; background: #0b2431; border-color: #0e3142; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a href="index.html" class="brand">Beranda</a>
+    </header>
+
+    <article itemscope itemtype="https://schema.org/Article">
+      <!-- Gambar Sampul -->
+      <!-- Ganti src dengan URL gambar kamu -->
+      <img
+        src="assets/img/blog/p.4.JPG"
+        alt="Ilustrasi pemandangan alam yang tenang"
+        class="cover"
+        itemprop="image"
+      />
+
+      <div class="content">
+        <!-- Meta ringkas -->
+        <div class="meta">
+          <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+          </span>
+        </div>
+
+        <!-- Judul -->
+        <h1>Team Building: Membangun Kekompakan dan Semangat Kebersamaan</h1>
+
+<h2>Apa Itu Team Building?</h2>
+<p>Team building adalah serangkaian kegiatan yang dirancang untuk memperkuat kerja sama, komunikasi, dan kekompakan sebuah kelompok. Biasanya dilakukan oleh perusahaan, komunitas, maupun organisasi untuk menciptakan hubungan yang lebih solid, meningkatkan motivasi, serta mendorong produktivitas tim.</p>
+
+<h2>Mengapa Team Building Penting?</h2>
+<p>Di era kerja modern, kemampuan bekerja sama menjadi kunci kesuksesan. Team building bukan sekadar permainan, tetapi investasi yang mampu memperbaiki hubungan antarindividu, mengurangi konflik, dan menumbuhkan rasa saling percaya. Kegiatan ini juga menciptakan suasana kerja yang lebih positif dan menyenangkan.</p>
+
+<h2>Manfaat Team Building</h2>
+<ul>
+  <li><strong>Meningkatkan komunikasi:</strong> setiap aktivitas dirancang untuk melatih keterbukaan dan koordinasi.</li>
+  <li><strong>Membangun kepercayaan:</strong> pengalaman bersama membuat anggota tim saling percaya dan mendukung.</li>
+  <li><strong>Memperkuat kerja sama:</strong> melatih kolaborasi dalam menyelesaikan tantangan.</li>
+  <li><strong>Mengurangi stres:</strong> kegiatan outdoor dan penuh tawa membantu menyegarkan pikiran.</li>
+  <li><strong>Meningkatkan motivasi:</strong> menciptakan suasana positif yang berpengaruh pada kinerja kerja.</li>
+</ul>
+
+<h2>Jenis Kegiatan Team Building</h2>
+
+<h3>Games Kekompakan</h3>
+<p>Kegiatan sederhana yang melatih kerja sama, seperti estafet, permainan strategi, atau lomba kecil. Cocok untuk mencairkan suasana.</p>
+
+<h3>Outbound Training</h3>
+<p>Biasanya dilakukan di alam terbuka dengan tantangan fisik maupun mental, misalnya flying fox, high rope, atau rafting.</p>
+
+<h3>Problem Solving Games</h3>
+<p>Permainan dengan skenario tertentu yang menuntut tim berpikir kreatif untuk menemukan solusi bersama.</p>
+
+<h3>Workshop & Indoor Training</h3>
+<p>Kegiatan di dalam ruangan dengan materi motivasi, komunikasi, dan leadership untuk memperkuat hubungan tim.</p>
+
+<h2>Lokasi Favorit untuk Team Building</h2>
+<p>Banyak perusahaan memilih tempat dengan suasana alam terbuka, udara segar, dan fasilitas lengkap, seperti:</p>
+<ul>
+  <li>Area wisata pegunungan (Batu, Malang, Puncak)</li>
+  <li>Resort atau hotel dengan area outbound</li>
+  <li>Pantai dengan aktivitas kelompok</li>
+  <li>Kawasan hutan atau camping ground</li>
+</ul>
+
+<h2>Tips Menyelenggarakan Team Building</h2>
+<ol>
+  <li>Tentukan tujuan: apakah untuk fun, melatih leadership, atau mempererat kekompakan?</li>
+  <li>Pilih lokasi yang sesuai dengan jumlah peserta dan aktivitas.</li>
+  <li>Sesuaikan permainan dengan karakter tim agar semua bisa berpartisipasi.</li>
+  <li>Gunakan fasilitator berpengalaman untuk mengarahkan kegiatan.</li>
+  <li>Sediakan waktu evaluasi agar pengalaman bisa dihubungkan dengan dunia kerja.</li>
+</ol>
+
+            <!-- Tag/kategori opsional -->
+            <div class="tags" aria-label="Tag artikel">
+              <span class="tag">#travel</span>
+              <span class="tag">#tips</span>
+              <span class="tag">#inspirasi</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <footer class="site">
+      © 2025 — Tulis nama/brand kamu di sini.
+    </footer>
+  </div>
+</body>
+</html>

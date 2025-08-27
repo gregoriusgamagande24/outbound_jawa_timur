@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Judul Artikel Kamu</title>
+  <meta name="description" content="Ringkasan singkat artikel (140–160 karakter) untuk SEO." />
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #101828;
+      --muted: #667085;
+      --brand: #0ea5e9;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --maxw: 860px;
+    }
+
+    /* Reset ringan */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      background: #f7f7fb;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding: 24px;
+    }
+
+    header.site {
+      padding: 24px 0 8px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: .2px;
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    /* Kartu artikel */
+    article {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;              /* Jaga rasio gambar */
+      object-fit: cover;               /* Crop elegan */
+      background: #eef2f6;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .meta span::before {
+      content: "•";
+      margin: 0 8px;
+      color: #cbd5e1;
+    }
+    .meta span:first-child::before { content: ""; margin: 0; }
+
+    h1.title {
+      margin: 6px 0 12px;
+      line-height: 1.25;
+      font-size: clamp(1.5rem, 2.4vw + 1rem, 2.25rem);
+      letter-spacing: 0.1px;
+    }
+
+    .excerpt {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 1.05rem;
+    }
+
+    /* Layout dua kolom untuk gambar dalam artikel */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .body figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .body figure img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 420px;
+    }
+
+    .body figure figcaption {
+      padding: 10px 14px;
+      font-size: .9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .body .text p {
+      margin: 0 0 14px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .tags {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: .85rem;
+      color: #0f172a;
+      background: #e2f2fb;
+      border: 1px solid #cde8f7;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    footer.site {
+      color: var(--muted);
+      font-size: .9rem;
+      padding: 28px 0 12px;
+      text-align: center;
+    }
+
+    /* Responsif */
+    @media (min-width: 860px) {
+      .body {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Dark mode (ikut preferensi OS) */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --text: #e5e7eb;
+        --muted: #a3aab8;
+        --border: #1f2937;
+        --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      }
+      body { background: #090f1a; }
+      .tag { color: #e5f2fb; background: #0b2431; border-color: #0e3142; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a href="index.html" class="brand">Beranda</a>
+    </header>
+
+    <article itemscope itemtype="https://schema.org/Article">
+      <!-- Gambar Sampul -->
+      <!-- Ganti src dengan URL gambar kamu -->
+      <img
+        src="assets/img/blog/p.2.JPG"
+        alt="Ilustrasi pemandangan alam yang tenang"
+        class="cover"
+        itemprop="image"
+      />
+
+      <div class="content">
+        <!-- Meta ringkas -->
+        <div class="meta">
+          <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+        </div>
+
+        <!-- Judul -->
+       <h1>Rafting: Petualangan Seru Menaklukkan Arus Sungai</h1>
+
+<h2>Apa Itu Rafting?</h2>
+<p>Rafting atau arung jeram adalah aktivitas olahraga air menggunakan perahu karet dan dayung untuk menyusuri aliran sungai. Kegiatan ini menuntut keberanian, strategi, dan kekompakan tim, sehingga cocok untuk liburan petualangan maupun program outbound perusahaan.</p>
+
+<h2>Sensasi yang Tidak Terlupakan</h2>
+<p>Adrenalin terpacu saat perahu menghantam arus, percikan air membasahi wajah, dan tawa pecah di antara teriakan komando. Perpaduan rasa tegang dan gembira inilah yang membuat rafting menjadi pengalaman yang sulit dilupakan, apalagi ketika dikelilingi panorama hijau dan udara segar pegunungan.</p>
+
+<h2>Manfaat Rafting</h2>
+<ul>
+  <li><strong>Melatih kekompakan:</strong> semua peserta harus kompak mengayuh dan mengikuti komando pemandu.</li>
+  <li><strong>Mengurangi stres:</strong> suasana alam terbuka membantu pikiran lebih rileks.</li>
+  <li><strong>Olahraga menyenangkan:</strong> mendayung dan menjaga keseimbangan membakar kalori tanpa terasa.</li>
+  <li><strong>Meningkatkan kepercayaan diri:</strong> menaklukkan jeram melatih mental lebih berani.</li>
+</ul>
+
+<h2>Lokasi Rafting Populer di Indonesia</h2>
+
+<h3>Sungai Elo, Magelang</h3>
+<p>Cocok untuk pemula dengan arus yang ramah namun tetap menantang. Jalur relatif aman dan pemandangannya indah.</p>
+
+<h3>Sungai Ayung, Bali</h3>
+<p>Dikenal dengan panorama hutan tropis, tebing artistik, dan suasana yang menenangkan—pas untuk keluarga dan first-timer.</p>
+
+<h3>Sungai Pekalen, Probolinggo</h3>
+<p>Memiliki jeram variatif, air terjun kecil, hingga gua kelelawar—seru untuk pecinta tantangan dan foto-foto.</p>
+
+<h3>Sungai Citarik, Sukabumi</h3>
+<p>Favorit untuk outbound perusahaan; fasilitas pendukung lengkap dengan level jeram yang beragam.</p>
+
+<h2>Tips Sebelum Rafting</h2>
+<ol>
+  <li>Gunakan <strong>pelampung</strong> dan <strong>helm</strong> yang pas dan terikat kuat.</li>
+  <li>Ikuti <strong>briefing</strong> dan instruksi pemandu tanpa terkecuali.</li>
+  <li>Jika terjatuh, <strong>jangan panik</strong>: hadapkan tubuh ke atas, angkat kaki, dan ikuti arus sampai dievakuasi.</li>
+  <li>Pakai pakaian cepat kering; bawa baju ganti dan perlengkapan pribadi.</li>
+  <li>Aman untuk kacamata/aksi kamera? Gunakan strap agar tidak hilang.</li>
+</ol>
+            <!-- Tag/kategori opsional -->
+            <div class="tags" aria-label="Tag artikel">
+              <span class="tag">#travel</span>
+              <span class="tag">#tips</span>
+              <span class="tag">#inspirasi</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <footer class="site">
+      © 2025 — Tulis nama/brand kamu di sini.
+    </footer>
+  </div>
+</body>
+</html>

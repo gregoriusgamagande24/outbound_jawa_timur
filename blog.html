@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel Outbound</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #424243;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      background: #004999;
+    }
+
+    /* Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #222;
+    }
+
+    /* Grid Artikel Utama */
+    .main-articles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .main-articles article {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .main-articles article:hover {
+      transform: translateY(-5px);
+    }
+
+    .main-articles img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .main-articles .content {
+      padding: 20px;
+    }
+
+    .main-articles h2 {
+      font-size: 1.5rem;
+      margin: 0 0 10px;
+      color: #000000;
+    }
+
+    .main-articles p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* Grid Artikel Pendukung */
+    .support-articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .support-articles article {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .support-articles article:hover {
+      transform: translateY(-5px);
+    }
+
+    .support-articles img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .support-articles .content {
+      padding: 15px;
+    }
+
+    .support-articles h3 {
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+      color: #000000;
+    }
+
+    .support-articles p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #666;
+    }
+
+    /* Tombol */
+    .btn-read {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: #0066cc;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .btn-read:hover {
+      background: #004999;
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      .main-articles {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - FlexBiz Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: FlexBiz
+  * Template URL: https://bootstrapmade.com/flexbiz-bootstrap-business-template/
+  * Updated: Aug 04 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header sticky-top">
+    <div class="container-fluid container-xl position-relative">
+
+      <div class="top-row d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <!-- Uncomment the line below if you also wish to use an image logo -->
+          <!-- <img src="assets/img/logo.webp" alt=""> -->
+          <h1 class="sitename">Gemilang Katun Outbound</h1>
+        </a>
+
+        <div class="d-flex align-items-center">
+          <div class="social-links">
+            <a href="https://www.instagram.com/outboundjawatimur2025?igsh=bThib2ZueWxidXBs" class="instagram"><i class="bi bi-instagram"></i></a>
+<a href="https://www.tiktok.com/@outboundjawatimur2025?_t=ZS-8zDWmi10bBv&_r=1" class="tiktok"><i class="bi bi-tiktok"></i></a>
+<a href="https://www.facebook.com/profile.php?id=61554009366405" class="facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+
+          <form class="search-form ms-4">
+            <input type="text" placeholder="Search..." class="form-control">
+            <button type="submit" class="btn"><i class="bi bi-search"></i></button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nav-wrap">
+      <div class="container d-flex justify-content-center position-relative">
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="index.html" class="active">Beranda</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#team">Team</a></li>
+            <li class="dropdown"><a href="#"><span>Lainnya</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li class="dropdown"><a href="#"><span>Paket Outbound</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                  </ul>
+                </li>
+                <li><a href="paintball.html">Paintball</a></li>
+                <li><a href="rafting.html">Rafting</a></li>
+                <li><a href="teambuilding.html">Team Building</a></li>
+                <li><a href="gathering.html">Gathering</a></li>
+                <li><a href="offroad.html">Offroad</a></li>
+              </ul>
+            </li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="main">
+
+  <div class="container">
+    <h1>Artikel Outbound</h1>
+
+    <!-- Artikel Utama -->
+    <div class="main-articles">
+      <article>
+        <a href="artikel-1.html">
+          <img src="assets/img/blog/1.jpg" alt="Artikel Utama 1">
+        </a>
+        <div class="content">
+          <h2>Outbound: Panduan Lengkap Kegiatan Seru untuk Rekreasi dan Pengembangan Diri</h2>
+          <p>Outbound bukan sekadar permainan, tapi sarana efektif untuk meningkatkan kerja sama tim, komunikasi, dan produktivitas perusahaan.</p>
+          <a href="artikel-1.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+
+      <article>
+        <a href="artikel-2.html">
+          <img src="assets/img/blog/2.jpg" alt="Artikel Utama 2">
+        </a>
+        <div class="content">
+          <h2>Outbound Training: Strategi Efektif Meningkatkan Teamwork dan Leadership</h2>
+          <p>Kegiatan outbound di alam terbuka memberi pengalaman berbeda, meningkatkan kepedulian sosial, dan memperkuat bonding antar peserta.</p>
+          <a href="artikel-2.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Artikel Pendukung -->
+    <div class="support-articles">
+      <article>
+        <a href="artikel-3.html">
+          <img src="assets/img/blog/p.1.JPG" alt="Artikel Pendukung 1">
+        </a>
+        <div class="content">
+          <h3>Jenis-Jenis Permainan Outbound yang Paling Seru dan Populer</h3>
+          <p>Kegiatan permainan outbound semakin diminati oleh sekolah, perusahaan, maupun komunitas sebagai cara seru untuk membangun kebersamaan.</p>
+          <a href="artikel-3.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+
+      <article>
+        <a href="artikel-4.html">
+          <img src="assets/img/blog/p.2.JPG" alt="Artikel Pendukung 2">
+        </a>
+        <div class="content">
+          <h3>Paket Outbound Murah: Solusi Hemat untuk Gathering Perusahaan dan Sekolah</h3>
+          <p>Mencari paket outbound murah kini bukan hal sulit, apalagi dengan semakin banyaknya provider yang menawarkan berbagai pilihan sesuai kebutuhan</p>
+          <a href="artikel-4.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+
+      <article>
+        <a href="artikel-5.html">
+          <img src="assets/img/blog/p.3.JPG" alt="Artikel Pendukung 3">
+        </a>
+        <div class="content">
+          <h3>Lokasi Outbound Terbaik di Batu, Malang, dan Sekitarnya</h3>
+          <p>Bagi Anda yang sedang mencari lokasi outbound dengan suasana sejuk, alami, dan penuh fasilitas seru, kawasan outbound Batu Malang adalah salah satu pilihan terbaik di Indonesia.</p>
+          <a href="artikel-5.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+
+      <article>
+        <a href="artikel-6.html">
+          <img src="assets/img/blog/p.4.JPG" alt="Artikel Pendukung 4">
+        </a>
+        <div class="content">
+          <h3>Outbound untuk Anak Sekolah: Edukasi, Kreativitas, dan Kerjasama Tim</h3>
+          <p>Kegiatan outbound sekolah kini semakin populer sebagai metode belajar yang menyenangkan dan penuh manfaat.</p>
+          <a href="artikel-6.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+
+      <article>
+        <a href="artikel-7.html">
+          <img src="assets/img/blog/p.5.JPG" alt="Artikel Pendukung 5">
+        </a>
+        <div class="content">
+          <h3>Gathering: Momen Kebersamaan yang Membangun Keakraban</h3>
+          <p>Gathering adalah kegiatan berkumpul bersama dalam suasana santai maupun formal yang bertujuan untuk mempererat hubungan, baik antara karyawan perusahaan, komunitas, organisasi, maupun keluarga.</p>
+          <a href="artikel-7.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+
+      <article>
+        <a href="artikel-8.html">
+          <img src="assets/img/blog/p.6.JPG" alt="Artikel Pendukung 6">
+        </a>
+        <div class="content">
+          <h3>Outbound: Seru, Edukatif, dan Membangun Kebersamaan</h3>
+          <p>Outbound adalah kegiatan luar ruangan yang dirancang dengan permainan, tantangan, dan simulasi untuk melatih kerja sama, kepemimpinan, komunikasi, serta membangun karakter.</p>
+          <a href="artikel-8.html" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
